@@ -246,7 +246,6 @@
 document.getElementById('surveyForm').addEventListener('submit', function(e){
   e.preventDefault();
 
-  // Verifica que todas las preguntas estén respondidas
   const total = 10;
   let answered = 0;
   const data = {};
@@ -260,16 +259,18 @@ document.getElementById('surveyForm').addEventListener('submit', function(e){
     return;
   }
 
-  // Aquí es donde conectarías con tu backend / Google Sheets / base de datos
-  // Ejemplo: fetch('https://tuservidor.com/guardar-encuesta', {
-  //   method: 'POST',
-  //   headers: {'Content-Type':'application/json'},
-  //   body: JSON.stringify(data)
-  // });
-  console.log('Respuestas:', data);
-
-  document.getElementById('surveyForm').style.display = 'none';
-  document.getElementById('thankyou').style.display = 'block';
+  fetch('https://formspree.io/f/xdaqdybp', {
+    method: 'POST',
+    headers: {'Accept': 'application/json'},
+    body: JSON.stringify(data)
+  })
+  .then(() => {
+    document.getElementById('surveyForm').style.display = 'none';
+    document.getElementById('thankyou').style.display = 'block';
+  })
+  .catch(() => {
+    alert('Hubo un error al enviar tus respuestas. Intenta de nuevo.');
+  });
 });
 </script>
 
